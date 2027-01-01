@@ -13,6 +13,7 @@ Pill {
     readonly property real volume: sink && sink.audio ? sink.audio.volume : 0
     readonly property bool muted: sink && sink.audio ? sink.audio.muted : false
 
+    bold: true
     iconColor: muted ? theme.fgDim : theme.rose
     icon: muted ? "󰝟" : (volume < 0.34 ? "󰕿" : (volume < 0.67 ? "󰖀" : "󰕾"))
     text: muted ? "muted" : Math.round(volume * 100) + "%"
