@@ -63,9 +63,9 @@ Scope {
             WlrLayershell.layer: WlrLayer.Overlay
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
             exclusionMode: ExclusionMode.Ignore
-            implicitWidth: 560 + 2 * theme.ear
+            implicitWidth: 440 + 2 * theme.ear
             anchors.bottom: true
-            implicitHeight: 452
+            implicitHeight: 326   // search box plus eight rows
             color: "transparent"
 
             // Rises out of the bottom edge
@@ -79,24 +79,24 @@ Scope {
 
                 ColumnLayout {
                     anchors.fill: parent
-                    anchors { margins: 14; leftMargin: theme.ear + 14; rightMargin: theme.ear + 14; bottomMargin: 6 }
-                    spacing: 10
+                    anchors { margins: 10; leftMargin: theme.ear + 10; rightMargin: theme.ear + 10; bottomMargin: 6 }
+                    spacing: 6
 
                     Rectangle {
                         Layout.fillWidth: true
-                        implicitHeight: 46
-                        radius: 12
+                        implicitHeight: 34
+                        radius: 9
                         color: theme.group
-                        Text { id: glass; x: 16; anchors.verticalCenter: parent.verticalCenter; text: "󰍉"; color: theme.yellow; font.family: theme.font; font.pixelSize: 19 }
+                        Text { id: searchIcon; x: 10; anchors.verticalCenter: parent.verticalCenter; text: "󰍉"; color: theme.yellow; font.family: theme.font; font.pixelSize: 16 }
                         TextInput {
                             id: input
-                            anchors { left: glass.right; leftMargin: 12; right: parent.right; rightMargin: 16; verticalCenter: parent.verticalCenter }
+                            anchors { left: searchIcon.right; leftMargin: 9; right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                             focus: true
                             clip: true
                             color: theme.fg
                             selectionColor: theme.bg2
                             font.family: theme.font
-                            font.pixelSize: 16
+                            font.pixelSize: 14
                             onTextChanged: list.currentIndex = 0
                             Component.onCompleted: forceActiveFocus()
                             Keys.onEscapePressed: scope.open = false
@@ -116,27 +116,27 @@ Scope {
                         spacing: 2
                         model: root.results
                         highlightMoveDuration: 120
-                        highlight: Surface { radius: 12; tint: theme.hover }
+                        highlight: Surface { radius: 9; tint: theme.hover }
                         delegate: Item {
                             id: row
                             required property var modelData
                             required property int index
                             width: list.width
-                            height: 44
+                            height: 32
                             Image {
                                 id: icon
-                                x: 12; width: 26; height: 26
+                                x: 8; width: 20; height: 20
                                 anchors.verticalCenter: parent.verticalCenter
-                                sourceSize: Qt.size(52, 52)
+                                sourceSize: Qt.size(40, 40)
                                 source: Quickshell.iconPath(row.modelData.icon, true) || Quickshell.iconPath("application-x-executable")
                             }
                             Text {
-                                anchors { left: icon.right; leftMargin: 12; right: parent.right; rightMargin: 12; verticalCenter: parent.verticalCenter }
+                                anchors { left: icon.right; leftMargin: 10; right: parent.right; rightMargin: 10; verticalCenter: parent.verticalCenter }
                                 text: row.modelData.name
                                 elide: Text.ElideRight
                                 color: theme.fg
                                 font.family: theme.font
-                                font.pixelSize: 15
+                                font.pixelSize: 13
                             }
                             MouseArea {
                                 anchors.fill: parent
