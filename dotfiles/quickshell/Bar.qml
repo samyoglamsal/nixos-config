@@ -60,6 +60,7 @@ PanelWindow {
             }
 
             AudioPill { bar: bar }
+            BluetoothPill { bar: bar }
 
             // Wired is the normal case, so only Wi-Fi and offline show in the bar.
             Pill {
