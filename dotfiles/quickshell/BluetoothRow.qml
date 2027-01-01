@@ -23,6 +23,8 @@ Item {
         if (device.connected) return device.batteryAvailable ? Math.round(device.battery * 100) + "%" : "Connected";
         return "";
     }
+    readonly property bool showBattery: !confirming && !busy && device.batteryAvailable
+        && device.state === BluetoothDeviceState.Connected
     readonly property string glyph: {
         const i = device.icon;
         if (i.indexOf("keyboard") >= 0) return "󰌌";
@@ -76,6 +78,24 @@ Item {
             color: theme.fg
             font.family: theme.font
             font.pixelSize: 13
+        }
+        // Battery level, for devices that report one
+        Rectangle {
+            visible: root.showBattery
+            implicitWidth: 40
+            implicitHeight: 6
+            radius: 3
+            color: theme.group
+            Rectangle {
+                readonly property real level: Math.max(0, Math.min(1, root.device.battery))
+                // Never narrower than its own rounding, so a low battery still shows a dot
+                width: level > 0 ? Math.max(height, parent.width * level) : 0
+                height: parent.height
+                radius: parent.radius
+                color: level <= 0.15 ? theme.red : level <= 0.3 ? theme.yellow : theme.blue
+                Behavior on width { NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
+                Behavior on color { ColorAnimation { duration: 150 } }
+            }
         }
         Text {
             visible: text !== ""
