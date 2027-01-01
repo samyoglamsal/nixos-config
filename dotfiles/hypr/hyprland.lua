@@ -36,7 +36,7 @@ hl.monitor({
 local terminal    = "ghostty"
 local browser     = "firefox"
 local statusbar   = "quickshell"
-local menu        = "wofi"
+local menu        = "qs ipc call launcher toggle"
 
 hl.on("hyprland.start", function()
   hl.exec_cmd(statusbar)
@@ -48,13 +48,13 @@ end)
 hl.config({
     general = {
         gaps_in  = 5,
-        gaps_out = 20,
+        gaps_out = 10,
 
         border_size = 2,
 
         col = {
-            active_border   = { colors = {"rgba(fabd2fee)", "rgba(fe8019ee)"}, angle = 45 },
-            inactive_border = "rgba(665c54aa)",
+            active_border   = { colors = {"rgba(fabd2f99)", "rgba(fe801999)"}, angle = 45 },
+            inactive_border = "rgba(50494566)",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -67,13 +67,38 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 0,
+        rounding       = 12,
         rounding_power = 2,
 
         -- Change transparency of focused and unfocused windows
         active_opacity   = 1.0,
         inactive_opacity = 1.0,
+
+        blur = {
+            enabled           = true,
+            size              = 6,
+            passes            = 3,
+            vibrancy          = 0.35,
+            vibrancy_darkness = 0.2,
+            brightness        = 1.0,
+        },
+
+        shadow = {
+            enabled      = true,
+            range        = 20,
+            render_power = 3,
+            color        = "rgba(00000066)",
+        },
     },
+})
+
+-- Glass blur behind the Quickshell bar, popups, launcher and notifications
+hl.layer_rule({
+    name         = "shell-blur",
+    match        = { namespace = "^shell-.*$" },
+    blur         = true,
+    blur_popups  = true,
+    ignore_alpha = 0.3,
 })
 
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more
@@ -140,7 +165,7 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 
 -- Example binds, see https://wiki.hypr.land/Configuring/Basics/Binds/ for more
 hl.bind(mainMod .. " + Return", hl.dsp.exec_cmd(terminal))
-hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu .. " --show drun"))
+hl.bind(mainMod .. " + Space", hl.dsp.exec_cmd(menu))
 local closeWindowBind = hl.bind(mainMod .. " + C", hl.dsp.window.close())
 hl.bind(mainMod .. " + M", hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
 hl.bind(mainMod .. " + V", hl.dsp.window.float({ action = "toggle" }))

@@ -12,6 +12,7 @@ Item {
     property string mem: "--"
     property string diskFree: "--"
     property string temp: "--"
+    property string gpuTemp: "--"
     property string net: "none"
     property string mpd: "off"
     property real diskBusy: 0
@@ -80,12 +81,13 @@ Item {
 
     Process {
         id: tempProc
-        command: ["sh", "-c", "cat /sys/class/hwmon/hwmon2/temp1_input"]
+        command: ["bash", Quickshell.shellDir + "/scripts/temp.sh"]
         stdout: StdioCollector {
             id: tempOut
             onStreamFinished: {
-                const raw = parseInt(tempOut.text.trim());
-                sys.temp = isNaN(raw) ? "--" : Math.round(raw / 1000) + "°C";
+                const t = tempOut.text.trim().split(" ").map(v => isNaN(parseInt(v)) ? "--" : Math.round(v / 1000) + "°C");
+                sys.temp = t[0];
+                sys.gpuTemp = t[1] ?? "--";
             }
         }
     }
