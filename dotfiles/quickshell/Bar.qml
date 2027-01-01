@@ -107,8 +107,8 @@ PanelWindow {
         Pill {
             icon: sys.net.indexOf("wifi") === 0 ? "󰖩" : "󰈀"
             text: sys.net === "none" ? "Disconnected" :
-                  sys.net.indexOf("wifi") === 0 ? sys.net.split(" ")[1] + "%" :
-                  sys.net.split(" ")[1]
+                  sys.net.indexOf("wifi") === 0 ? sys.net.slice(5) :
+                  "Ethernet"
             pillColor: theme.yellow
         }
 
