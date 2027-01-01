@@ -55,7 +55,7 @@ ColumnLayout {
                 Text {
                     anchors.centerIn: parent
                     text: cell.day.getDate()
-                    color: cell.isToday ? theme.dark : cell.day.getMonth() === root.first.getMonth() ? theme.fg : theme.bg2
+                    color: cell.isToday ? theme.dark : cell.day.getMonth() === root.first.getMonth() ? theme.fg : theme.disabled
                     font.family: theme.font
                     font.pixelSize: 13
                 }

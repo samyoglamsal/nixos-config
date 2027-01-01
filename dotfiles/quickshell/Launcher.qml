@@ -13,17 +13,27 @@ Scope {
 
     property bool open: false
     property string monitor: ""
+    property bool ready: false   // the window exists, so the slide can start
+    property real progress: open && ready ? 1 : 0
+    Behavior on progress { NumberAnimation { duration: 260; easing.type: Easing.OutCubic } }
+
+    function toggle() {
+        monitor = Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : "";
+        open = !open;
+    }
 
     IpcHandler {
         target: "launcher"
-        function toggle(): void {
-            scope.monitor = Hyprland.focusedMonitor ? Hyprland.focusedMonitor.name : "";
-            scope.open = !scope.open;
-        }
+        function toggle(): void { scope.toggle(); }
+    }
+
+    Connections {
+        target: UiState
+        function onLauncherRequested() { scope.toggle(); }
     }
 
     LazyLoader {
-        active: scope.open
+        active: scope.open || scope.progress > 0   // stay alive for the slide out
 
         PanelWindow {
             id: root
@@ -38,6 +48,14 @@ Scope {
 
             function launch(app) { if (app) { scope.open = false; app.execute(); } }
 
+            Component.onCompleted: Qt.callLater(() => scope.ready = true)
+            Component.onDestruction: scope.ready = false
+            Connections {
+                target: scope
+                // Reopened while still sliding away: start fresh.
+                function onOpenChanged() { if (scope.open) { input.text = ""; input.forceActiveFocus(); } }
+            }
+
             HyprlandFocusGrab { windows: [root]; active: true; onCleared: scope.open = false }
 
             screen: Quickshell.screens.find(s => s.name === scope.monitor) ?? Quickshell.screens[0]
@@ -45,19 +63,23 @@ Scope {
             WlrLayershell.layer: WlrLayer.Overlay
             WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
             exclusionMode: ExclusionMode.Ignore
-            implicitWidth: 560
+            implicitWidth: 560 + 2 * theme.ear
+            anchors.bottom: true
             implicitHeight: 452
             color: "transparent"
 
-            Rectangle {
-                anchors.fill: parent
-                radius: 18
-                color: "transparent"
-                Glass { anchors.fill: parent; radius: parent.radius; tint: theme.popup }
+            // Rises out of the bottom edge
+            Item {
+                id: panel
+                width: parent.width
+                height: parent.height
+                y: (1 - scope.progress) * height
+
+                ConnectedShape { anchors.fill: parent; fromBottom: true }
 
                 ColumnLayout {
                     anchors.fill: parent
-                    anchors.margins: 14
+                    anchors { margins: 14; leftMargin: theme.ear + 14; rightMargin: theme.ear + 14; bottomMargin: 6 }
                     spacing: 10
 
                     Rectangle {
@@ -93,7 +115,7 @@ Scope {
                         spacing: 2
                         model: root.results
                         highlightMoveDuration: 120
-                        highlight: Glass { radius: 12; tint: theme.glassHover }
+                        highlight: Surface { radius: 12; tint: theme.hover }
                         delegate: Item {
                             id: row
                             required property var modelData

@@ -1,7 +1,7 @@
 import Quickshell
 import QtQuick
 
-// Date and time, styled like every other bar item: coloured icon, cream text, glass on hover.
+// Date and time, styled like every other bar item: coloured icon, cream text, highlight on hover.
 Item {
     id: root
 
@@ -17,10 +17,10 @@ Item {
 
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
-    Glass {
+    Surface {
         anchors.fill: parent
         radius: height / 2
-        tint: theme.glassHover
+        tint: theme.hover
         opacity: area.containsMouse || root.active ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
     }

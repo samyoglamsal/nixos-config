@@ -1,29 +1,34 @@
 import QtQuick
 
-// Gruvbox dark palette and shared sizing. Each component creates its own instance.
+// Rosé Pine palette and shared sizing. Each component creates its own instance.
 QtObject {
-    readonly property color glass: "#a61d2021"
-    readonly property color popup: "#d91d2021"   // glass, denser than the bar so text stays readable
-    readonly property color disabled: "#7c6f64"
-    readonly property color group: "#14ffffff"
-    readonly property color glassHover: "#1affffff"
-    readonly property color outline: "#33ebdbb2"
-    readonly property color bg2: "#504945"
-    readonly property color fg: "#ebdbb2"
-    readonly property color fgDim: "#a89984"
-    readonly property color dark: "#1d2021"
+    // Matte layers: lighter than the terminal background so the shell stands out from it
+    readonly property color surface: "#322f4a"
+    readonly property color group: "#232136"
+    readonly property color hover: "#44415a"
+    readonly property color outline: "#44415a"
 
-    readonly property color red: "#fb4934"
-    readonly property color green: "#b8bb26"
-    readonly property color yellow: "#fabd2f"
-    readonly property color blue: "#83a598"
-    readonly property color purple: "#d3869b"
-    readonly property color aqua: "#8ec07c"
-    readonly property color orange: "#fe8019"
+    // Bar geometry
+    readonly property int barHeight: 32
+    readonly property int ear: 14
+
+    readonly property color disabled: "#6e6a86"
+    readonly property color bg2: "#44415a"
+    readonly property color fg: "#e0def4"
+    readonly property color fgDim: "#a5a1bd"
+    readonly property color dark: "#191724"
+
+    readonly property color red: "#eb6f92"
+    readonly property color pine: "#3e8fb0"
+    readonly property color yellow: "#f6c177"
+    readonly property color blue: "#9ccfd8"
+    readonly property color purple: "#c4a7e7"
+    readonly property color rose: "#ebbcba"
+    readonly property color orange: "#ea9a97"
 
     readonly property string font: "BlexMono Nerd Font Propo"
-    readonly property int textSize: 14
-    readonly property int iconSize: 17
+    readonly property int textSize: 13
+    readonly property int iconSize: 15
     readonly property int radius: 14
-    readonly property int pillHeight: 28
+    readonly property int pillHeight: 24
 }

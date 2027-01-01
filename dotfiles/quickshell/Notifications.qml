@@ -46,7 +46,7 @@ PanelWindow {
                 color: "transparent"
                 border.width: urgent ? 1 : 0
                 border.color: theme.red
-                Glass { anchors.fill: parent; radius: parent.radius; tint: theme.popup; z: -1 }
+                Surface { anchors.fill: parent; radius: parent.radius; tint: theme.surface; border.width: 1; border.color: theme.outline; z: -1 }
                 opacity: 0
                 Component.onCompleted: opacity = 1
                 Behavior on opacity { NumberAnimation { duration: 200 } }
@@ -71,7 +71,7 @@ PanelWindow {
                         visible: toast.modelData.actions.length > 0
                         Repeater {
                             model: toast.modelData.actions
-                            Pill { required property var modelData; text: modelData.text; textColor: theme.aqua; onClicked: modelData.invoke() }
+                            Pill { required property var modelData; text: modelData.text; textColor: theme.rose; onClicked: modelData.invoke() }
                         }
                     }
                 }

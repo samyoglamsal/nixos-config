@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 
-// Icon + text on a transparent background; a glass highlight fades in on hover.
+// Icon + text on a transparent background; a highlight fades in on hover.
 Rectangle {
     id: root
 
@@ -23,10 +23,10 @@ Rectangle {
 
     Behavior on color { ColorAnimation { duration: 150 } }
 
-    Glass {
+    Surface {
         anchors.fill: parent
         radius: root.radius
-        tint: theme.glassHover
+        tint: theme.hover
         opacity: area.containsMouse ? (area.pressed ? 0.7 : 1) : 0
         Behavior on opacity { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
     }

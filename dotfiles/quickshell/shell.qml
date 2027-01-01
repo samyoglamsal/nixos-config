@@ -7,6 +7,10 @@ ShellRoot {
         model: Quickshell.screens
         delegate: Bar {}
     }
+    Variants {
+        model: Quickshell.screens
+        delegate: BarCorners {}
+    }
     Osd {}
     Notifications {}
     Launcher {}

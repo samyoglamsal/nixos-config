@@ -53,8 +53,8 @@ hl.config({
         border_size = 2,
 
         col = {
-            active_border   = { colors = {"rgba(fabd2f99)", "rgba(fe801999)"}, angle = 45 },
-            inactive_border = "rgba(50494566)",
+            active_border   = { colors = {"rgba(f6c177cc)", "rgba(eb6f92cc)"}, angle = 45 },
+            inactive_border = "rgba(44415a88)",
         },
 
         -- Set to true to enable resizing windows by clicking and dragging on borders and gaps
@@ -74,15 +74,6 @@ hl.config({
         active_opacity   = 1.0,
         inactive_opacity = 1.0,
 
-        blur = {
-            enabled           = true,
-            size              = 6,
-            passes            = 3,
-            vibrancy          = 0.35,
-            vibrancy_darkness = 0.2,
-            brightness        = 1.0,
-        },
-
         shadow = {
             enabled      = true,
             range        = 20,
@@ -92,13 +83,11 @@ hl.config({
     },
 })
 
--- Glass blur behind the Quickshell bar, popups, launcher and notifications
+-- The launcher and volume overlay slide in and out by themselves
 hl.layer_rule({
-    name         = "shell-blur",
-    match        = { namespace = "^shell-.*$" },
-    blur         = true,
-    blur_popups  = true,
-    ignore_alpha = 0.3,
+    name    = "shell-no-anim",
+    match   = { namespace = "^shell-(launcher|osd)$" },
+    no_anim = true,
 })
 
 -- See https://wiki.hypr.land/Configuring/Layouts/Dwindle-Layout/ for more

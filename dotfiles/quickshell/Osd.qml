@@ -4,7 +4,7 @@ import Quickshell.Services.Pipewire
 import Quickshell.Wayland
 import QtQuick
 
-// Volume overlay near the bottom of the focused monitor.
+// Volume overlay that rises out of the bottom edge on the focused monitor.
 PanelWindow {
     id: osd
     Theme { id: theme }
@@ -13,6 +13,8 @@ PanelWindow {
     readonly property bool muted: audio ? audio.muted : false
     property bool shown: false
     property bool ready: false
+    property real progress: shown ? 1 : 0
+    Behavior on progress { NumberAnimation { duration: 240; easing.type: Easing.OutCubic } }
 
     function flash() { if (ready && !UiState.volumePopupOpen) { shown = true; hide.restart(); } }
     onVolumeChanged: flash()
@@ -25,24 +27,19 @@ PanelWindow {
     WlrLayershell.layer: WlrLayer.Overlay
     exclusionMode: ExclusionMode.Ignore
     anchors.bottom: true
-    margins.bottom: 80
-    implicitWidth: 280
-    implicitHeight: 52
+    implicitWidth: 280 + 2 * theme.ear
+    implicitHeight: 54
     color: "transparent"
-    visible: shown || box.opacity > 0
+    visible: shown || progress > 0
     mask: Region {}
 
-    Rectangle {
-        id: box
-        anchors.fill: parent
-        radius: 18
-        color: "transparent"
-        Glass { anchors.fill: parent; radius: parent.radius; tint: theme.popup }
-        opacity: osd.shown ? 1 : 0
-        Behavior on opacity { NumberAnimation { duration: 180 } }
+    Item {
+        width: parent.width
+        height: parent.height
+        y: (1 - osd.progress) * height
+        ConnectedShape { anchors.fill: parent; fromBottom: true }
         VolumeSlider {
-            anchors.fill: parent
-            anchors.margins: 8
+            anchors { fill: parent; margins: 10; leftMargin: theme.ear + 10; rightMargin: theme.ear + 10; bottomMargin: 6 }
             interactive: false
             value: osd.volume
             muted: osd.muted

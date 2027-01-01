@@ -42,7 +42,7 @@ PopupWindow {
         anchors.fill: parent
         radius: theme.radius
         color: "transparent"
-        Glass { anchors.fill: parent; radius: parent.radius; tint: theme.popup }
+        Surface { anchors.fill: parent; radius: parent.radius; tint: theme.surface; border.width: 1; border.color: theme.outline }
         opacity: root.visible ? 1 : 0
         Behavior on opacity { NumberAnimation { duration: 130 } }
 

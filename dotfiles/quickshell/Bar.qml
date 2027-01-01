@@ -13,15 +13,14 @@ PanelWindow {
 
     WlrLayershell.namespace: "shell-bar"
     anchors { top: true; left: true; right: true }
-    margins { top: 8; left: 10; right: 10 }
-    implicitHeight: 40
+    implicitHeight: theme.barHeight
     exclusiveZone: implicitHeight
-    color: "transparent"
+    color: theme.surface
 
     SysInfo { id: sys }
     SystemClock { id: clock; precision: SystemClock.Minutes }
 
-    Glass {
+    Item {
         anchors.fill: parent
 
         RowLayout {
@@ -29,7 +28,7 @@ PanelWindow {
             anchors.leftMargin: 6
             anchors.verticalCenter: parent.verticalCenter
             spacing: 6
-            Pill { icon: "󰣇"; iconColor: theme.blue; onClicked: Quickshell.execDetached(["qs", "ipc", "call", "launcher", "toggle"]) }
+            Pill { icon: "󰣇"; iconColor: theme.blue; onClicked: UiState.launcherRequested() }
             Workspaces { screenName: bar.screen.name }
         }
 
@@ -78,22 +77,24 @@ PanelWindow {
 
     BarPopup {
         id: calendarPopup
+        name: "calendar"
         bar: bar
         target: clockPill
         padding: 10
-        implicitWidth: cal.implicitWidth + 2 * padding
-        implicitHeight: cal.implicitHeight + 2 * padding
+        bodyWidth: cal.implicitWidth + 2 * padding
+        bodyHeight: cal.implicitHeight + 2 * padding
         onOpenChanged: if (open) cal.offset = 0
         Calendar { id: cal; today: clock.date }
     }
 
     BarPopup {
         id: statsPopup
+        name: "stats"
         bar: bar
         target: stats
         padding: 10
-        implicitWidth: 216
-        implicitHeight: statsList.implicitHeight + 2 * padding
+        bodyWidth: 216
+        bodyHeight: statsList.implicitHeight + 2 * padding
         ColumnLayout {
             id: statsList
             width: parent.width
@@ -102,8 +103,8 @@ PanelWindow {
             StatRow { icon: "󰍛"; iconColor: theme.purple; label: "Memory used"; value: sys.mem }
             StatRow { icon: "󰔏"; iconColor: theme.orange; label: "CPU temperature"; value: sys.temp }
             StatRow { icon: "󰢮"; iconColor: theme.red; label: "GPU temperature"; value: sys.gpuTemp }
-            StatRow { icon: "󰋊"; iconColor: theme.green; label: "Disk free"; value: sys.diskFree }
-            StatRow { icon: "󰆓"; iconColor: theme.aqua; label: "Disk activity"; value: Math.round(sys.diskBusy) + "%" }
+            StatRow { icon: "󰋊"; iconColor: theme.pine; label: "Disk free"; value: sys.diskFree }
+            StatRow { icon: "󰆓"; iconColor: theme.rose; label: "Disk activity"; value: Math.round(sys.diskBusy) + "%" }
             StatRow { icon: "󰏫"; iconColor: theme.blue; label: "Disk writes"; value: sys.diskWrite.toFixed(1) + " MB/s" }
             StatRow {
                 icon: sys.net === "none" ? "󰌙" : sys.net === "eth" ? "󰈀" : "󰖩"

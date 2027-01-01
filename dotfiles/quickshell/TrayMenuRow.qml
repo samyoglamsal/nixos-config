@@ -33,10 +33,10 @@ Item {
         anchors.fill: parent
         radius: 8
         color: "transparent"
-        Glass {
+        Surface {
             anchors.fill: parent
             radius: parent.radius
-            tint: theme.glassHover
+            tint: theme.hover
             opacity: area.containsMouse ? 1 : 0
             Behavior on opacity { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
         }

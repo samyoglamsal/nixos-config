@@ -27,7 +27,7 @@ Rectangle {
         // Never narrower than the icon, so the icon always sits on the fill.
         width: root.height + (root.width - root.height) * root.shown
         radius: root.radius
-        color: root.muted ? theme.bg2 : theme.aqua
+        color: root.muted ? theme.bg2 : theme.rose
         Behavior on width { enabled: !area.dragging; NumberAnimation { duration: 140; easing.type: Easing.OutCubic } }
         Behavior on color { ColorAnimation { duration: 150 } }
 

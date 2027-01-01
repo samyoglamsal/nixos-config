@@ -30,9 +30,9 @@ Rectangle {
 
                 required property var modelData
 
-                implicitWidth: modelData.active ? 40 : 24
-                implicitHeight: 20
-                radius: 10
+                implicitWidth: modelData.active ? 34 : 22
+                implicitHeight: 18
+                radius: 9
                 color: modelData.urgent ? theme.red
                      : modelData.focused ? theme.yellow
                      : modelData.active ? theme.bg2 : "transparent"
@@ -40,10 +40,10 @@ Rectangle {
                 Behavior on implicitWidth { NumberAnimation { duration: 220; easing.type: Easing.OutCubic } }
                 Behavior on color { ColorAnimation { duration: 150 } }
 
-                Glass {
+                Surface {
                     anchors.fill: parent
                     radius: parent.radius
-                    tint: theme.glassHover
+                    tint: theme.hover
                     opacity: area.containsMouse && !ws.modelData.focused ? 1 : 0
                     Behavior on opacity { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
                 }
@@ -52,7 +52,7 @@ Rectangle {
                     anchors.centerIn: parent
                     text: ws.modelData.name
                     font.family: theme.font
-                    font.pixelSize: 13
+                    font.pixelSize: 12
                     font.weight: Font.DemiBold
                     color: ws.modelData.focused || ws.modelData.urgent ? theme.dark
                          : ws.modelData.active ? theme.fg : theme.fgDim

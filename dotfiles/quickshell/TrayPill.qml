@@ -25,8 +25,9 @@ Pill {
         target: root
         padding: 8
         extraWindows: [menu]
-        implicitWidth: Math.max(1, Math.min(root.count, 4)) * root.cell + 2 * padding
-        implicitHeight: Math.max(1, Math.ceil(root.count / 4)) * root.cell + 2 * padding
+        name: "tray"
+        bodyWidth: Math.max(1, Math.min(root.count, 4)) * root.cell + 2 * padding
+        bodyHeight: Math.max(1, Math.ceil(root.count / 4)) * root.cell + 2 * padding
         onOpenChanged: if (!open) menu.close()
 
         Grid {
@@ -44,10 +45,10 @@ Pill {
                     height: root.cell
                     radius: 10
                     color: "transparent"
-                    Glass {
+                    Surface {
                         anchors.fill: parent
                         radius: parent.radius
-                        tint: theme.glassHover
+                        tint: theme.hover
                         opacity: area.containsMouse || app.menuOpen ? 1 : 0
                         Behavior on opacity { NumberAnimation { duration: 180; easing.type: Easing.OutCubic } }
                     }

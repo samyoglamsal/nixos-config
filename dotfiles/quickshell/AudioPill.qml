@@ -13,7 +13,7 @@ Pill {
     readonly property real volume: sink && sink.audio ? sink.audio.volume : 0
     readonly property bool muted: sink && sink.audio ? sink.audio.muted : false
 
-    iconColor: muted ? theme.fgDim : theme.aqua
+    iconColor: muted ? theme.fgDim : theme.rose
     icon: muted ? "󰝟" : (volume < 0.34 ? "󰕿" : (volume < 0.67 ? "󰖀" : "󰕾"))
     text: muted ? "muted" : Math.round(volume * 100) + "%"
 
@@ -38,8 +38,9 @@ Pill {
         bar: root.bar
         target: root
         padding: 10
-        implicitWidth: 280
-        implicitHeight: content.implicitHeight + 2 * padding
+        name: "audio"
+        bodyWidth: 280
+        bodyHeight: content.implicitHeight + 2 * padding
         onOpenChanged: UiState.volumePopupOpen = open
 
         ColumnLayout {
