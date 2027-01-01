@@ -109,6 +109,7 @@ Scope {
 
                     ListView {
                         id: list
+                        property var pointer: null   // last pointer position, in window coordinates
                         Layout.fillWidth: true
                         Layout.fillHeight: true
                         clip: true
@@ -140,7 +141,15 @@ Scope {
                             MouseArea {
                                 anchors.fill: parent
                                 hoverEnabled: true
-                                onPositionChanged: list.currentIndex = row.index
+                                // Rows also move under a still pointer (slide in, scrolling), so only
+                                // select when the pointer itself has moved within the window.
+                                onPositionChanged: mouse => {
+                                    const p = mapToItem(null, mouse.x, mouse.y);
+                                    const last = list.pointer;
+                                    list.pointer = p;
+                                    if (last && Math.abs(p.x - last.x) + Math.abs(p.y - last.y) > 2)
+                                        list.currentIndex = row.index;
+                                }
                                 onClicked: root.launch(row.modelData)
                             }
                         }
