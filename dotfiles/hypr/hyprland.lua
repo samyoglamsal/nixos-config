@@ -40,6 +40,7 @@ local menu        = "qs ipc call launcher toggle"
 
 hl.on("hyprland.start", function()
   hl.exec_cmd(statusbar)
+  hl.exec_cmd("hyprpaper")
 
   -- To fix the issue where the Sceptre monitor doesn't load sometimes after booting
   hl.exec_cmd(os.getenv("HOME") .. "/.local/bin/sceptre-dp-fix.sh")
