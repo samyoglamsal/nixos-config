@@ -40,8 +40,15 @@ Pill {
     function pick(device) {
         error = "";
         if (device.paired || device.bonded) {
-            if (device.connected) device.disconnect();
-            else device.connect();
+            // BlueZ lets trusted devices reconnect straight after a disconnect,
+            // so trust lasts only while the device is wanted.
+            if (device.connected) {
+                device.trusted = false;
+                device.disconnect();
+            } else {
+                device.trusted = true;
+                device.connect();
+            }
         } else if (!pairProc.running) {
             code = "";
             pairingAddress = device.address;
