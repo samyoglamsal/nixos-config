@@ -81,7 +81,7 @@ PanelWindow {
         name: "calendar"
         bar: bar
         target: clockPill
-        padding: 10
+        padding: 8
         bodyWidth: cal.implicitWidth + 2 * padding
         bodyHeight: cal.implicitHeight + 2 * padding
         onOpenChanged: if (open) cal.offset = 0

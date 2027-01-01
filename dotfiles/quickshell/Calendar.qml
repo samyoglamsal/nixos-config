@@ -8,7 +8,7 @@ ColumnLayout {
     property date today: new Date()
     property int offset: 0
     readonly property date first: new Date(today.getFullYear(), today.getMonth() + offset, 1)
-    spacing: 8
+    spacing: 4
 
     RowLayout {
         Layout.fillWidth: true
@@ -27,13 +27,13 @@ ColumnLayout {
 
     GridLayout {
         columns: 7
-        rowSpacing: 2
-        columnSpacing: 2
+        rowSpacing: 0
+        columnSpacing: 0
         Repeater {
             model: ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"]
             Text {
                 required property string modelData
-                Layout.preferredWidth: 36
+                Layout.preferredWidth: 30
                 horizontalAlignment: Text.AlignHCenter
                 text: modelData
                 color: theme.fgDim
@@ -48,9 +48,9 @@ ColumnLayout {
                 required property int index
                 readonly property date day: new Date(root.first.getFullYear(), root.first.getMonth(), 1 - root.first.getDay() + index)
                 readonly property bool isToday: day.toDateString() === root.today.toDateString()
-                Layout.preferredWidth: 36
-                Layout.preferredHeight: 28
-                radius: 14
+                Layout.preferredWidth: 30
+                Layout.preferredHeight: 26
+                radius: 13
                 color: isToday ? theme.yellow : "transparent"
                 Text {
                     anchors.centerIn: parent
