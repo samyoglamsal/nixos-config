@@ -9,3 +9,7 @@ font-feature = -dlig
 cursor-style = block
 
 theme = "Gruvbox Dark Hard"
+
+# Space around the floating tmux bar, clear of Hyprland's rounded corners
+window-padding-x = 8
+window-padding-y = 8,4
